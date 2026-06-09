@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($f = \"G:\\\\Dropbox\\\\CLAUDE\\\\avance pp\\\\porta_piazza_v10_restantes.html\"; \\(Get-Content $f | Measure-Object -Line\\).Lines; \\(Get-Item $f\\).Length)",
+      "Bash(python -c \"import openpyxl; print\\('ok'\\)\")",
+      "PowerShell($src = \"G:\\\\Dropbox\\\\CLAUDE\\\\avance pp\\\\23019 - plan con cantidades.xlsx\"; $tmp = \"G:\\\\Dropbox\\\\CLAUDE\\\\avance pp\\\\_xlsx_tmp\"; if \\(Test-Path $tmp\\) { Remove-Item $tmp -Recurse -Force }; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory\\($src, $tmp\\); Get-ChildItem -Recurse $tmp | Select-Object FullName)",
+      "PowerShell($tmp = \"$env:TEMP\\\\_xlsx_tmp\"; [xml]$wb = Get-Content \"$tmp\\\\xl\\\\workbook.xml\"; $wb.workbook.sheets.sheet | Select-Object name, sheetId, @{n='rid';e={$_.id}}; \"---SIZES---\"; Get-ChildItem \"$tmp\\\\xl\\\\worksheets\" | Select-Object Name, Length)",
+      "mcp__Claude_Preview__preview_start",
+      "PowerShell(Remove-Item \"$env:TEMP\\\\_xlsx_tmp\" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:TEMP\\\\plan_copy.xlsx\" -Force -ErrorAction SilentlyContinue; Remove-Item \"G:\\\\Dropbox\\\\CLAUDE\\\\avance pp\\\\.claude\\\\launch.json\" -Force -ErrorAction SilentlyContinue; \"limpio\")"
+    ]
+  }
+}
